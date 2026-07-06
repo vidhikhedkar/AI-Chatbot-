@@ -46,10 +46,10 @@ cursor-pointer
             items-center
             justify-center
 
-            w-14
-            h-14
-            sm:w-16
-            sm:h-16
+            w-10
+            h-10
+            sm:w-12
+            sm:h-12
 
             rounded-full
             bg-blue-600
@@ -62,7 +62,7 @@ cursor-pointer
             duration-300
           "
                 >
-                    <BsChatDotsFill className="text-xl sm:text-2xl" />
+                    <BsChatDotsFill className="text-xl" />
                 </button>
             )}
         </div>
