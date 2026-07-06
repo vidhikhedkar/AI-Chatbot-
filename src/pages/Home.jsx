@@ -62,7 +62,7 @@ cursor-pointer
             duration-300
           "
                 >
-                    <BsChatDotsFill className="text-xl" />
+                    {/* <BsChatDotsFill className="text-xl" /> */}
                 </button>
             )}
         </div>
