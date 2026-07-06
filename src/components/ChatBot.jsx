@@ -117,8 +117,30 @@ const ChatBot = ({ onClose }) => {
   };
 
 
+  const saveContact = async (data) => {
+    try {
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbzCJuTGEGa6xaGaguQ4PUMdbiso4Mf8lvDFlvMO_Ak_WSPm-5TwviI4WbxC8sFlhlVp/exec",
+        {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        }
+      );
 
-  const handleSend = () => {
+      console.log("Sent successfully");
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+
+
+
+  const handleSend = async () => {
     if (isContactForm) {
       const value = input.trim();
 
@@ -136,10 +158,12 @@ const ChatBot = ({ onClose }) => {
 
       setTyping(true);
 
-      setTimeout(() => {
+      const currentStep = contactStep;
+
+      setTimeout(async () => {
         setTyping(false);
 
-        if (contactStep === 1) {
+        if (currentStep === 1) {
           setContactData((prev) => ({ ...prev, name: value }));
           setContactStep(2);
 
@@ -155,7 +179,7 @@ const ChatBot = ({ onClose }) => {
           ]);
         }
 
-        else if (contactStep === 2) {
+        else if (currentStep === 2) {
           setContactData((prev) => ({ ...prev, mobile: value }));
           setContactStep(3);
 
@@ -171,9 +195,34 @@ const ChatBot = ({ onClose }) => {
           ]);
         }
 
-        else if (contactStep === 3) {
-          setContactData((prev) => ({ ...prev, email: value }));
+        // else if (contactStep === 3) {
+        //   setContactData((prev) => ({ ...prev, email: value }));
 
+        //   setMessages((prev) => [
+        //     ...prev,
+        //     {
+        //       type: "bot",
+        //       node: {
+        //         message:
+        //           "✅ Thank you! We have received your details.\n\nOur counselor will contact you shortly.",
+        //         options: [],
+        //       },
+        //     },
+        //   ]);
+
+        //   setIsContactForm(false);
+        //   setContactStep(0);
+        // }
+
+        else if (currentStep === 3) {
+          const finalData = {
+            ...contactData,
+            email: value,
+          };
+
+          setContactData(finalData);
+
+          // Show thank you immediately
           setMessages((prev) => [
             ...prev,
             {
@@ -188,6 +237,9 @@ const ChatBot = ({ onClose }) => {
 
           setIsContactForm(false);
           setContactStep(0);
+
+          // Save in background
+          saveContact(finalData);
         }
       }, 700);
 
