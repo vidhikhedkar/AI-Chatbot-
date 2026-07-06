@@ -168,5 +168,9 @@
         "action": "contact"
       }
     ]
+  },
+  "contact_form": {
+    "message": "Our support team will contact you soon.\n Please reply with the following details:\n • Name\n• Mobile Number\n• Email Address",
+    "options": []
   }
 }

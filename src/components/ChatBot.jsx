@@ -60,11 +60,15 @@ const ChatBot = ({ onClose }) => {
       showNode(option.next);
     }
 
+    // if (option.action === "contact") {
+    //   messageApi.success({
+    //     content: "Our counselor will contact you shortly.",
+    //     duration: 2,
+    //   });
+    // }
+
     if (option.action === "contact") {
-      messageApi.success({
-        content: "Our counselor will contact you shortly.",
-        duration: 2,
-      });
+      showNode("contact_form");
     }
 
     if (option.action === "apply") {
