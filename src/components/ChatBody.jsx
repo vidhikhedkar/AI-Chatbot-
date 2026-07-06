@@ -2,11 +2,7 @@ import { useEffect, useRef } from "react";
 import ChatMessage from "./ChatMessage";
 import TypingIndicator from "./TypingIndicator";
 
-const ChatBody = ({
-  messages,
-  typing,
-  onOptionClick,
-}) => {
+const ChatBody = ({messages,typing,onOptionClick,}) => {
   const chatBodyRef = useRef(null);
 
   useEffect(() => {

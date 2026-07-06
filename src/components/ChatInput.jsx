@@ -1,11 +1,7 @@
 import { Button } from "antd";
 import { IoSend } from "react-icons/io5";
 
-const ChatInput = ({
-  input,
-  setInput,
-  onSend,
-}) => {
+const ChatInput = ({ input, setInput, onSend, }) => {
   return (
     <div className="border-t border-gray-300 bg-white p-3 sm:p-4">
       <div className="flex items-center gap-2 rounded-full border border-gray-300 bg-white px-2 py-2 shadow-sm">
@@ -20,16 +16,7 @@ const ChatInput = ({
               onSend();
             }
           }}
-          className="
-            flex-1
-            bg-transparent
-            border-none
-            outline-none
-            px-2
-            text-sm
-            sm:text-base
-            placeholder:text-gray-400
-          "
+          className="flex-1 bg-transparent border-none outline-none px-2 text-sm sm:text-base placeholder:text-gray-400"
         />
 
         <Button
@@ -38,7 +25,6 @@ const ChatInput = ({
           icon={<IoSend />}
           onClick={onSend}
         />
-
       </div>
     </div>
   );

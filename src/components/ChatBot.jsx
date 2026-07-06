@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 const ChatBot = ({ onClose }) => {
   const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
-  
+
   const [messages, setMessages] = useState([
     {
       type: "bot",
@@ -21,16 +21,12 @@ const ChatBot = ({ onClose }) => {
 
   const [typing, setTyping] = useState(false);
 
-  //-------------------------------------------------
 
   const showNode = (key) => {
     if (!flow[key]) return;
-
     setTyping(true);
-
     setTimeout(() => {
       setTyping(false);
-
       setMessages((prev) => [
         ...prev,
         {
@@ -41,13 +37,11 @@ const ChatBot = ({ onClose }) => {
     }, 700);
   };
 
-  //-------------------------------------------------
+
 
   const handleOptionClick = (option) => {
     setMessages((prev) => {
-
       const updated = [...prev];
-
       const lastBot = [...updated]
         .reverse()
         .find(x => x.type === "bot");
@@ -60,11 +54,8 @@ const ChatBot = ({ onClose }) => {
         type: "user",
         text: option.label
       });
-
       return updated;
-
     });
-
     if (option.next) {
       showNode(option.next);
     }
@@ -88,11 +79,10 @@ const ChatBot = ({ onClose }) => {
     }
   };
 
-  //-------------------------------------------------
+
   const resetChat = () => {
     setTyping(false);
     setInput("");
-
     setMessages([
       {
         type: "bot",
@@ -103,13 +93,9 @@ const ChatBot = ({ onClose }) => {
 
 
 
-
   const handleSend = () => {
     if (!input.trim()) return;
-
     const text = input.toLowerCase().trim();
-
-    // Add user message
     setMessages((prev) => [
       ...prev,
       {
@@ -118,15 +104,10 @@ const ChatBot = ({ onClose }) => {
       },
     ]);
 
-    // Clear input
     setInput("");
-
-    // Show typing
     setTyping(true);
-
     setTimeout(() => {
       setTyping(false);
-
       if (text.includes("canada")) {
         setMessages((prev) => [
           ...prev,
@@ -176,7 +157,6 @@ const ChatBot = ({ onClose }) => {
           },
         ]);
       } else {
-        // Unknown question
         setMessages((prev) => [
           ...prev,
           {
@@ -195,8 +175,8 @@ const ChatBot = ({ onClose }) => {
       }
     }, 700);
   };
-  //-------------------------------------------------
 
+  
   return (
     <>
       {contextHolder}

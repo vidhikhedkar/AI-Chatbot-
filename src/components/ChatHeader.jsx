@@ -6,7 +6,6 @@ import { MdRefresh } from "react-icons/md";
 const ChatHeader = ({ onClose, onReset }) => {
     return (
         <div className="bg-[#0D47A1] text-white flex items-center justify-between px-3 sm:px-4 md:px-5 py-3 sm:py-4 rounded-t-3xl">
-
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                 <Badge dot color="#22c55e">
                     <Avatar
@@ -46,9 +45,7 @@ const ChatHeader = ({ onClose, onReset }) => {
                         <IoClose className="text-xl sm:text-2xl" />
                     </button>
                 </Tooltip>
-
             </div>
-
         </div>
     );
 };
