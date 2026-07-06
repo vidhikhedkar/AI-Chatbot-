@@ -7,9 +7,7 @@ const ChatHeader = ({ onClose, onReset }) => {
     return (
         <div className="bg-[#0D47A1] text-white flex items-center justify-between px-3 sm:px-4 md:px-5 py-3 sm:py-4 rounded-t-3xl">
 
-            {/* Left Section */}
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-
                 <Badge dot color="#22c55e">
                     <Avatar
                         size={{ xs: 38, sm: 42, md: 46 }}
@@ -31,7 +29,6 @@ const ChatHeader = ({ onClose, onReset }) => {
 
             {/* Right Section */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-
                 <Tooltip title="Restart Chat">
                     <button
                         onClick={onReset}

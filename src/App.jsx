@@ -7,9 +7,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-100 relative">
-
       {/* Dummy Website */}
-      <div className="max-w-6xl mx-auto px-4 py-16 sm:py-20">
+      <div className="max-w-6xl mx-auto px-4 py-14">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">
           Chatbot
         </h1>
@@ -21,21 +20,10 @@ function App() {
 
       {/* ChatBot */}
       {open && (
-        <div
-          className="
-            fixed
-            inset-0
-            sm:inset-auto
-            sm:bottom-6
-            sm:right-6
-            z-50
-            flex
-            items-end
-            justify-center
-            sm:block
-          "
-        >
-          <ChatBot onClose={() => setOpen(false)} />
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
+          <ChatBot
+            onClose={() => setOpen(false)}
+          />
         </div>
       )}
 

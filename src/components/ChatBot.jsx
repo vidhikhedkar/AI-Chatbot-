@@ -174,7 +174,7 @@ const ChatBot = ({ onClose }) => {
         setMessages((prev) => [
           ...prev,
           {
-            // type: "bot",
+            type: "bot",
             node: {
               message:
                 "😔 Sorry, I couldn't understand your question.\n\n Please choose one of the topics below.",
@@ -196,30 +196,8 @@ const ChatBot = ({ onClose }) => {
       {contextHolder}
 
       <div
-        className="
-    w-full
-    h-full
-
-    sm:w-97.5
-    md:w-102.5
-
-    sm:h-175
-    md:h-180
-
-    bg-white
-
-    rounded-none
-    sm:rounded-3xl
-
-    shadow-2xl
-
-    overflow-hidden
-
-    flex
-    flex-col
-  "
+        className=" w-70 sm:w-95 md:w-90 h-[85vh] max-h-175  min-h-125  bg-white rounded-3xl   shadow-2xl overflow-hidden flex  flex-col "
       >
-      
         <ChatHeader
           onClose={onClose}
           onReset={resetChat}

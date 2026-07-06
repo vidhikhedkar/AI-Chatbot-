@@ -62,7 +62,7 @@ const ChatOption = ({ option, onClick, disabled }) => {
             />
           )}
 
-          <span className="text-sm sm:text-base text-left truncate">
+          <span className="text-xs text-left truncate">
             {option.label}
           </span>
         </div>

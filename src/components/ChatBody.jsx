@@ -25,19 +25,7 @@ const ChatBody = ({
   return (
     <div
       ref={chatBodyRef}
-      className="
-        flex-1
-        overflow-y-auto
-        bg-slate-100
-        px-3
-        sm:px-4
-        md:px-5
-        py-3
-        sm:py-4
-        space-y-4
-        sm:space-y-5
-        scroll-smooth
-      "
+      className="flex-1 overflow-y-auto hide-scrollbar bg-slate-100 px-3 sm:px-4 py-3 sm:py-4 space-y-4"
     >
       {messages.map((message, index) => (
         <ChatMessage

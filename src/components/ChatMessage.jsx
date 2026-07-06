@@ -1,15 +1,12 @@
 import { Avatar, Typography } from "antd";
 import { RiRobot2Fill } from "react-icons/ri";
 import { FaUser } from "react-icons/fa";
-
 import ChatOption from "./ChatOption";
 
 const { Text } = Typography;
 
 const ChatMessage = ({ message, onOptionClick }) => {
-  // ==========================
-  // User Message
-  // ==========================
+
   if (message.type === "user") {
     return (
       <div className="flex justify-end">
@@ -31,7 +28,7 @@ const ChatMessage = ({ message, onOptionClick }) => {
               wrap-break-word
             "
           >
-            <Text className="text-white! whitespace-pre-wrap">
+            <Text className="text-white! whitespace-pre-wrap text-sm">
               {message.text}
             </Text>
           </div>
@@ -75,7 +72,7 @@ const ChatMessage = ({ message, onOptionClick }) => {
             wrap-break-word
           "
         >
-          <Text className="whitespace-pre-wrap text-gray-700">
+          <Text className="whitespace-pre-wrap text-gray-700 text-sm">
             {message.node.message}
           </Text>
         </div>
