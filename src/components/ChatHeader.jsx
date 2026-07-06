@@ -26,6 +26,7 @@ const ChatHeader = ({ onClose, onReset }) => {
                 </div>
             </div>
 
+
             {/* Right Section */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                 <Tooltip title="Restart Chat">
