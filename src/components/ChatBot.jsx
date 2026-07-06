@@ -9,6 +9,14 @@ import { useNavigate } from "react-router-dom";
 const ChatBot = ({ onClose }) => {
   const [messageApi, contextHolder] = message.useMessage();
   const navigate = useNavigate();
+  const [isContactForm, setIsContactForm] = useState(false);
+  const [contactStep, setContactStep] = useState(0);
+  const [contactData, setContactData] = useState({
+    name: "",
+    mobile: "",
+    email: "",
+  });
+
 
   const [messages, setMessages] = useState([
     {
@@ -68,7 +76,19 @@ const ChatBot = ({ onClose }) => {
     // }
 
     if (option.action === "contact") {
-      showNode("contact_form");
+      setIsContactForm(true);
+      setContactStep(1);
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          type: "bot",
+          node: {
+            message: "Please enter your Name.",
+            options: [],
+          },
+        },
+      ]);
     }
 
     if (option.action === "apply") {
@@ -99,6 +119,80 @@ const ChatBot = ({ onClose }) => {
 
 
   const handleSend = () => {
+    if (isContactForm) {
+      const value = input.trim();
+
+      if (!value) return;
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          type: "user",
+          text: value,
+        },
+      ]);
+
+      setInput("");
+
+      setTyping(true);
+
+      setTimeout(() => {
+        setTyping(false);
+
+        if (contactStep === 1) {
+          setContactData((prev) => ({ ...prev, name: value }));
+          setContactStep(2);
+
+          setMessages((prev) => [
+            ...prev,
+            {
+              type: "bot",
+              node: {
+                message: "Please enter your Mobile Number.",
+                options: [],
+              },
+            },
+          ]);
+        }
+
+        else if (contactStep === 2) {
+          setContactData((prev) => ({ ...prev, mobile: value }));
+          setContactStep(3);
+
+          setMessages((prev) => [
+            ...prev,
+            {
+              type: "bot",
+              node: {
+                message: "Please enter your Email Address.",
+                options: [],
+              },
+            },
+          ]);
+        }
+
+        else if (contactStep === 3) {
+          setContactData((prev) => ({ ...prev, email: value }));
+
+          setMessages((prev) => [
+            ...prev,
+            {
+              type: "bot",
+              node: {
+                message:
+                  "✅ Thank you! We have received your details.\n\nOur counselor will contact you shortly.",
+                options: [],
+              },
+            },
+          ]);
+
+          setIsContactForm(false);
+          setContactStep(0);
+        }
+      }, 700);
+
+      return;
+    }
     if (!input.trim()) return;
     const text = input.toLowerCase().trim();
     setMessages((prev) => [
