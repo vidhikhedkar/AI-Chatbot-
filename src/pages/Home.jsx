@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
     Layout,
-    Menu,
     Row,
     Col,
     Typography,
@@ -21,6 +20,7 @@ import {
     CheckCircleFilled,
     QuestionCircleOutlined
 } from '@ant-design/icons';
+import { NavLink } from 'react-router-dom';
 
 const { Header, Content, Footer } = Layout;
 const { Title, Paragraph, Text } = Typography;
@@ -28,13 +28,6 @@ const { Title, Paragraph, Text } = Typography;
 const Home = () => {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isYearly, setIsYearly] = useState(false);
-
-    const menuItems = [
-        { key: '1', label: 'Home' },
-        { key: '2', label: 'Features' },
-        { key: '3', label: 'Pricing' },
-        { key: '4', label: 'FAQ' },
-    ];
 
     // FAQ Content Data Array
     const faqItems = [
@@ -60,48 +53,31 @@ const Home = () => {
 
             {/* 1. Responsive Header Navigation */}
             <Header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md px-4 sm:px-8 border-b border-gray-100 flex items-center justify-between h-16">
-                <div className="flex items-center gap-2">
+
+                <NavLink to="/" className="flex items-center gap-2">
                     <div className="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white font-black text-lg shadow-md shadow-blue-200">
                         C
                     </div>
-                    <span className="text-xl font-bold tracking-tight bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text text-white">
+                    <span className="text-xl font-bold tracking-tight bg-clip-text text-white">
                         ChatBotix
                     </span>
-                </div>
+                </NavLink>
 
-                {/* Desktop Menu */}
-                <div className="hidden md:flex items-center gap-6">
-                    <Menu
-                        mode="horizontal"
-                        items={menuItems}
-                        defaultSelectedKeys={['1']}
-                        className="border-none min-w-[320px] font-medium text-gray-600"
-                    />
-                    <Space size="middle">
-                        <Button type="text" className="font-medium text-gray-600">Sign In</Button>
-                        <Button type="primary" className="bg-blue-600 hover:bg-blue-700 rounded-lg h-9 font-medium border-none shadow-sm">
-                            Get Started
-                        </Button>
-                    </Space>
-                </div>
+                <Space size="middle">
+                    <Button type="text" className="font-medium text-gray-600">
+                        Sign In
+                    </Button>
+                    <Button
+                        type="primary"
+                        className="bg-blue-600 hover:bg-blue-700 rounded-lg h-9 font-medium border-none shadow-sm"
+                    >
+                        Get Started
+                    </Button>
+                </Space>
 
-                {/* Mobile Menu Trigger */}
-                <Button
-                    type="text"
-                    icon={<MenuOutlined className="text-lg" />}
-                    className="md:hidden flex items-center justify-center text-gray-700"
-                    onClick={() => setMobileMenuOpen(true)}
-                />
             </Header>
 
-            {/* Mobile Drawer */}
-            <Drawer title="Navigation" placement="right" onClose={() => setMobileMenuOpen(false)} open={mobileMenuOpen} width={280}>
-                <Menu mode="vertical" items={menuItems} defaultSelectedKeys={['1']} className="border-none text-base" onClick={() => setMobileMenuOpen(false)} />
-                <div className="flex flex-col gap-3 mt-8 px-3">
-                    <Button type="default" className="w-full h-10 font-medium rounded-lg">Sign In</Button>
-                    <Button type="primary" className="w-full h-10 bg-blue-600 font-medium rounded-lg border-none">Get Started</Button>
-                </div>
-            </Drawer>
+
 
             <Content>
 
@@ -172,7 +148,7 @@ const Home = () => {
                 </section>
 
                 {/* 4. Core Features Section */}
-                <section className="py-20 bg-white px-4 sm:px-8">
+                <section className="py-14 bg-white px-4 sm:px-8">
                     <div className="max-w-6xl mx-auto">
                         <div className="text-center max-w-xl mx-auto mb-14">
                             <Title level={2} className="font-bold! text-gray-900!">Built for Modern Scalability</Title>
@@ -265,10 +241,10 @@ const Home = () => {
                 </section>
 
                 {/* 6. NEW COMPONENT: Interactive FAQ Accordion Section */}
-                <section className="py-20 bg-white px-4 sm:px-8">
+                <section className="py-14 bg-white px-4 sm:px-8">
                     <div className="max-w-3xl mx-auto">
                         <div className="text-center mb-12">
-                            <div className="text-blue-600 text-lg mb-2"><QuestionCircleOutlined /></div>
+                            {/* <div className="text-blue-600 text-lg mb-2"><QuestionCircleOutlined /></div> */}
                             <Title level={2} className="font-bold! text-gray-900! m-0!">Frequently Asked Questions</Title>
                         </div>
 
@@ -289,9 +265,9 @@ const Home = () => {
                 <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
                     <div>© 2026 ChatBotix. All rights reserved.</div>
                     <div className="flex gap-6 font-medium text-gray-400">
-                        <a href="#" className="hover:text-gray-600 transition-colors">Privacy</a>
-                        <a href="#" className="hover:text-gray-600 transition-colors">Terms</a>
-                        <a href="#" className="hover:text-gray-600 transition-colors">Support</a>
+                        <NavLink to="/" className="hover:text-gray-600 transition-colors">Privacy</NavLink>
+                        <NavLink to="/" className="hover:text-gray-600 transition-colors">Terms</NavLink>
+                        <NavLink to="/" className="hover:text-gray-600 transition-colors">Support</NavLink>
                     </div>
                 </div>
             </Footer>
