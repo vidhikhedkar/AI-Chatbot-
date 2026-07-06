@@ -4,10 +4,12 @@ import flow from "../data/chatbotFlow.json";
 import ChatHeader from "./ChatHeader";
 import ChatBody from "./ChatBody";
 import ChatInput from "./ChatInput";
+import { useNavigate } from "react-router-dom";
 
 const ChatBot = ({ onClose }) => {
   const [messageApi, contextHolder] = message.useMessage();
-
+  const navigate = useNavigate();
+  
   const [messages, setMessages] = useState([
     {
       type: "bot",
@@ -76,9 +78,13 @@ const ChatBot = ({ onClose }) => {
 
     if (option.action === "apply") {
       messageApi.success({
-        content: "Redirecting to the application page...",
+        content: "Redirecting to application page...",
         duration: 2,
       });
+
+      setTimeout(() => {
+        navigate("/apply");
+      }, 800);
     }
   };
 
