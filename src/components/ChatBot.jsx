@@ -74,7 +74,8 @@ const ChatBot = ({ onClose }) => {
       });
 
       setTimeout(() => {
-        navigate("/apply");
+        onClose?.(); // 👈 close chatbot first
+        navigate("/apply"); // 👈 then navigate
       }, 800);
     }
   };
@@ -176,7 +177,7 @@ const ChatBot = ({ onClose }) => {
     }, 700);
   };
 
-  
+
   return (
     <>
       {contextHolder}
