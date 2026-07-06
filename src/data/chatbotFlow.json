@@ -1,0 +1,172 @@
+{
+  "welcome": {
+    "message": "Hi there! 👋\n\nI'm here to help you with admissions, visas, scholarships and more.",
+    "options": [
+      {
+        "label": "Ask a Question",
+        "icon": "FaRegCommentDots",
+        "next": "popular"
+      }
+    ]
+  },
+  "popular": {
+    "message": "Here are a few popular questions.",
+    "options": [
+      {
+        "label": "Study in Canada",
+        "icon": "FaCanadianMapleLeaf",
+        "next": "study_canada"
+      },
+      {
+        "label": "Student Visa",
+        "icon": "FaPassport",
+        "next": "student_visa"
+      },
+      {
+        "label": "Scholarships",
+        "icon": "FaGraduationCap",
+        "next": "scholarships"
+      },
+      {
+        "label": "Required Documents",
+        "icon": "FaFileAlt",
+        "next": "documents"
+      },
+      {
+        "label": "Tuition Fees",
+        "icon": "FaMoneyBillWave",
+        "next": "fees"
+      },
+      {
+        "label": "IELTS / PTE",
+        "icon": "FaPenNib",
+        "next": "ielts"
+      },
+      {
+        "label": "Application Process",
+        "icon": "FaClipboardList",
+        "next": "process"
+      }
+    ]
+  },
+  "study_canada": {
+    "message": "🇨🇦 We help students apply to top Canadian universities.\n\nOur services include:\n\n• University Selection\n• SOP Guidance\n• Visa Assistance\n• Scholarship Guidance\n\nWhat would you like to know?",
+    "options": [
+      {
+        "label": "Top Universities",
+        "icon": "FaUniversity",
+        "next": "universities"
+      },
+      {
+        "label": "Tuition Fees",
+        "icon": "FaMoneyBillWave",
+        "next": "fees"
+      },
+      {
+        "label": "Student Visa",
+        "icon": "FaPassport",
+        "next": "student_visa"
+      },
+      {
+        "label": "Scholarships",
+        "icon": "FaGraduationCap",
+        "next": "scholarships"
+      }
+    ]
+  },
+  "universities": {
+    "message": "Some popular Canadian universities:\n\n• University of Toronto\n• McGill University\n• University of British Columbia\n• University of Alberta\n• University of Waterloo\n\nNeed help choosing one?",
+    "options": [
+      {
+        "label": "Contact Counselor",
+        "icon": "FaUserTie",
+        "action": "contact"
+      }
+    ]
+  },
+  "student_visa": {
+    "message": "Documents required for a Canadian Student Visa:\n\n• Passport\n• Offer Letter\n• IELTS/PTE Score\n• Financial Proof\n• Statement of Purpose (SOP)\n• Passport Size Photos",
+    "options": [
+      {
+        "label": "Visa Processing Time",
+        "icon": "FaClock",
+        "next": "visa_processing"
+      },
+      {
+        "label": "Contact Counselor",
+        "icon": "FaUserTie",
+        "action": "contact"
+      }
+    ]
+  },
+  "visa_processing": {
+    "message": "Student visa processing generally takes between 4 to 12 weeks depending on the intake and application volume.",
+    "options": [
+      {
+        "label": "Contact Counselor",
+        "icon": "FaUserTie",
+        "action": "contact"
+      }
+    ]
+  },
+  "scholarships": {
+    "message": "Scholarships are available based on:\n\n• Academic Merit\n• University\n• Course\n• Country\n\nOur counselor will help you find suitable scholarships.",
+    "options": [
+      {
+        "label": "Apply Now",
+        "icon": "FaPaperPlane",
+        "action": "apply"
+      }
+    ]
+  },
+  "fees": {
+    "message": "Average tuition fees in Canada:\n\n• Diploma: CAD 12,000 - 18,000/year\n• Bachelor's: CAD 18,000 - 35,000/year\n• Master's: CAD 20,000 - 40,000/year",
+    "options": [
+      {
+        "label": "Scholarships",
+        "icon": "FaGraduationCap",
+        "next": "scholarships"
+      },
+      {
+        "label": "Contact Counselor",
+        "icon": "FaUserTie",
+        "action": "contact"
+      }
+    ]
+  },
+  "documents": {
+    "message": "Required Documents:\n\n• Passport\n• Academic Transcripts\n• Degree Certificates\n• IELTS/PTE Score\n• Statement of Purpose\n• Resume/CV\n• Letters of Recommendation",
+    "options": [
+      {
+        "label": "Application Process",
+        "icon": "FaClipboardList",
+        "next": "process"
+      }
+    ]
+  },
+  "ielts": {
+    "message": "Most universities accept:\n\n• IELTS Academic\n• PTE Academic\n\nTypical requirement:\n\n• IELTS: 6.5 Overall\n• PTE: 58-65\n\nScores vary by university.",
+    "options": [
+      {
+        "label": "Top Universities",
+        "icon": "FaUniversity",
+        "next": "universities"
+      }
+    ]
+  },
+  "process": {
+    "message": "Application Process:\n\n1. Choose Country\n2. Select University\n3. Submit Documents\n4. Receive Offer Letter\n5. Pay Tuition Deposit\n6. Apply for Visa\n7. Book Flight",
+    "options": [
+      {
+        "label": "Student Visa",
+        "icon": "FaPassport",
+        "next": "student_visa"
+      },
+      {
+        "label": "Contact Counselor",
+        "icon": "FaUserTie",
+        "action": "contact"
+      }
+    ]
+  }
+}
