@@ -17,7 +17,7 @@ const ChatHeader = ({ onClose, onReset }) => {
 
                 <div className="min-w-0">
                     <h2 className="font-semibold text-sm sm:text-base md:text-lg truncate">
-                        GlobalPath Education
+                       Chatbot
                     </h2>
 
                     <p className="text-[11px] sm:text-xs text-blue-100 truncate">
@@ -26,8 +26,6 @@ const ChatHeader = ({ onClose, onReset }) => {
                 </div>
             </div>
 
-
-            {/* Right Section */}
             <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                 <Tooltip title="Restart Chat">
                     <button

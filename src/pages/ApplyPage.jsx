@@ -8,11 +8,48 @@ const ApplyPage = () => {
     const [form] = Form.useForm();
 
     // Handle successful form submission
-    const onFinish = (values) => {
-        console.log('Application Submitted Successfully:', values);
-        message.success('Application submitted successfully!');
-        form.resetFields(); // Resets the input fields back to empty
+    // const onFinish = (values) => {
+    //     console.log('Application Submitted Successfully:', values);
+    //     message.success('Application submitted successfully!');
+    //     form.resetFields(); // Resets the input fields back to empty
+    // };
+
+
+    const onFinish = async (values) => {
+        try {
+            const response = await fetch(
+                "http://localhost/vidhi/wp-json/react-api/v1/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        name: values.fullName,
+                        email: values.email,
+                        phone: values.phone,
+                        message: "Application Form"
+                    }),
+                }
+            );
+
+            const result = await response.json();
+            console.log(result);
+
+            if (result.success) {
+                message.success("Application submitted successfully!");
+                form.resetFields();
+            } else {
+                message.error("Something went wrong.");
+            }
+
+        } catch (error) {
+            console.error(error);
+            message.error("Unable to connect to the server.");
+        }
     };
+
+
 
     // Handle failed form submission validation
     const onFinishFailed = (errorInfo) => {
